@@ -11,7 +11,7 @@
   <img alt="MIT" src="https://img.shields.io/badge/Code%20license-MIT-6B9E8A?style=flat-square">
   <img alt="WebView" src="https://img.shields.io/badge/Engine-System%20WebView-D6A36B?style=flat-square">
 </p>
-<p align="center"><b><a href="../../releases/latest">⬇ Скачать APK</a> · <a href="#сборка">📦 Исходники и сборка</a> · <a href="CHANGELOG.md">📋 Что нового</a></b></p>
+<p align="center"><b><a href="https://github.com/jeronimo701/Navi/releases/latest">⬇ Скачать последнюю версию</a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fadd%2Fhttps%3A%2F%2Fgithub.com%2Fjeronimo701%2FNavi">📲 Добавить в Obtainium</a> · <a href="#сборка">📦 Исходники и сборка</a> · <a href="CHANGELOG.md">📋 Что нового</a></b></p>
 
 ---
 
