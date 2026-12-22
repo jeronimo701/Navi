@@ -15,6 +15,21 @@
 
 ---
 
+## Скриншоты
+
+<table>
+<tr>
+<td align="center"><a href="docs/screenshots/home-carbon.jpg"><img src="docs/screenshots/home-carbon.jpg" width="260" alt="Нави: Главный экран"></a><br><sub>Главный экран</sub></td>
+<td align="center"><a href="docs/screenshots/folders.jpg"><img src="docs/screenshots/folders.jpg" width="260" alt="Нави: Папки"></a><br><sub>Папки</sub></td>
+<td align="center"><a href="docs/screenshots/drawer.jpg"><img src="docs/screenshots/drawer.jpg" width="260" alt="Нави: Боковое меню"></a><br><sub>Боковое меню</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="docs/screenshots/home-monochrome.jpg"><img src="docs/screenshots/home-monochrome.jpg" width="260" alt="Нави: Монохромные значки"></a><br><sub>Монохромные значки</sub></td>
+<td align="center"><a href="docs/screenshots/list-eink.jpg"><img src="docs/screenshots/list-eink.jpg" width="260" alt="Нави: E-Ink / список"></a><br><sub>E-Ink / список</sub></td>
+<td align="center"><a href="docs/screenshots/icons.jpg"><img src="docs/screenshots/icons.jpg" width="260" alt="Нави: Выбор значка приложения"></a><br><sub>Выбор значка приложения</sub></td>
+</tr>
+</table>
+
 ## Что умеет Нави
 
 | | |
