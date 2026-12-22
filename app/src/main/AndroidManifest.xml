@@ -1,0 +1,36 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.INTERNET" />
+ <uses-permission android:name="android.permission.CAMERA" />
+ <uses-permission android:name="android.permission.RECORD_AUDIO" />
+ <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+ <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+ <uses-feature android:name="android.hardware.microphone" android:required="false" />
+ <uses-feature android:name="android.hardware.location" android:required="false" />
+ <uses-feature android:name="android.hardware.camera" android:required="false" />
+ <queries><intent><action android:name="android.support.customtabs.action.CustomTabsService"/></intent><intent><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="https"/></intent></queries>
+ <application android:allowBackup="false" android:extractNativeLibs="false" android:label="Нави" android:usesCleartextTraffic="false" android:networkSecurityConfig="@xml/network_security_config" android:theme="@style/AppTheme" android:icon="@mipmap/navi_icon_09" android:roundIcon="@mipmap/navi_icon_09">
+  <service android:name="ru.jeronimo701.webshelf.DownloadService" android:exported="false" android:foregroundServiceType="dataSync" />
+  <activity android:name="ru.jeronimo701.webshelf.BankActivity" android:exported="false" android:process=":bank" android:windowSoftInputMode="adjustResize" />
+  <activity android:name="ru.jeronimo701.webshelf.VaultTransferActivity" android:exported="false" />
+  <activity android:name="ru.jeronimo701.webshelf.VaultEditorActivity" android:exported="false" />
+  <activity android:name="ru.jeronimo701.webshelf.UnifiedBackupActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+  <activity android:name="ru.jeronimo701.webshelf.LoyaltyBackupActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+  <activity android:name="ru.jeronimo701.webshelf.LoyaltyActivity" android:exported="false" android:windowSoftInputMode="adjustResize" android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode" />
+  <activity android:name="ru.jeronimo701.webshelf.MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize" android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode">
+  </activity>
+  <activity-alias android:name="ru.jeronimo701.navi.Launcher01" android:targetActivity="ru.jeronimo701.webshelf.MainActivity" android:label="Нави" android:icon="@mipmap/navi_icon_01" android:enabled="false" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+  <activity-alias android:name="ru.jeronimo701.navi.Launcher02" android:targetActivity="ru.jeronimo701.webshelf.MainActivity" android:label="Нави" android:icon="@mipmap/navi_icon_02" android:enabled="false" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+  <activity-alias android:name="ru.jeronimo701.navi.Launcher03" android:targetActivity="ru.jeronimo701.webshelf.MainActivity" android:label="Нави" android:icon="@mipmap/navi_icon_03" android:enabled="false" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+  <activity-alias android:name="ru.jeronimo701.navi.Launcher04" android:targetActivity="ru.jeronimo701.webshelf.MainActivity" android:label="Нави" android:icon="@mipmap/navi_icon_04" android:enabled="false" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+  <activity-alias android:name="ru.jeronimo701.navi.Launcher05" android:targetActivity="ru.jeronimo701.webshelf.MainActivity" android:label="Нави" android:icon="@mipmap/navi_icon_05" android:enabled="false" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+  <activity-alias android:name="ru.jeronimo701.navi.Launcher06" android:targetActivity="ru.jeronimo701.webshelf.MainActivity" android:label="Нави" android:icon="@mipmap/navi_icon_06" android:enabled="false" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+  <activity-alias android:name="ru.jeronimo701.navi.Launcher07" android:targetActivity="ru.jeronimo701.webshelf.MainActivity" android:label="Нави" android:icon="@mipmap/navi_icon_07" android:enabled="false" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+  <activity-alias android:name="ru.jeronimo701.navi.Launcher08" android:targetActivity="ru.jeronimo701.webshelf.MainActivity" android:label="Нави" android:icon="@mipmap/navi_icon_08" android:enabled="false" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+  <activity-alias android:name="ru.jeronimo701.navi.Launcher09" android:targetActivity="ru.jeronimo701.webshelf.MainActivity" android:label="Нави" android:icon="@mipmap/navi_icon_09" android:enabled="true" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+  <activity-alias android:name="ru.jeronimo701.navi.Launcher10" android:targetActivity="ru.jeronimo701.webshelf.MainActivity" android:label="Нави" android:icon="@mipmap/navi_icon_10" android:enabled="false" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+ </application>
+</manifest>

@@ -1,0 +1,10 @@
+const fs=require('fs'),assert=require('assert'),m=fs.readFileSync('app/src/main/java/ru/jeronimo701/webshelf/MainActivity.java','utf8');
+assert(!fs.existsSync('app/src/main/assets/scripts/poscenter.user.js'));
+assert(m.includes('new String[]{"ozon","wb","market"}'));assert(!m.includes('new String[]{"ozon","wb","market","poscenter"}'));
+assert(m.includes('POScenter Files 1.1.1 — внешний исходник (ручной импорт)'));
+assert(m.includes('Импорт .user.js'));
+assert(fs.readFileSync('LICENSE','utf8').includes('Copyright (c) 2026 Jeronimo701'));
+assert(fs.existsSync('THIRD-PARTY-NOTICES.md'));
+assert(fs.readFileSync('app/src/main/assets/tls_mode.txt','utf8').trim()==='scoped');
+assert(fs.readFileSync('app/src/globalRoot/assets/tls_mode.txt','utf8').trim()==='global-root');
+console.log('PASS 9 public distribution, external source and trust configuration checks');

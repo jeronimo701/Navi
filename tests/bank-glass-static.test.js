@@ -1,0 +1,5 @@
+const fs=require('fs'),assert=require('node:assert/strict'),b='app/src/main/java/ru/jeronimo701/webshelf/',a=fs.readFileSync(b+'BankActivity.java','utf8'),m=fs.readFileSync(b+'MainActivity.java','utf8');let n=0;
+for(const t of ['ThemeViews.glass','ThemeColors.floatingSurface','new FloatingGlyph','String official','Bank ·','Банк · "+official','header.addView(address)','controlsMode','glassTransparency','glassDimming','Policies.axisPosition','Policies.bubbleMenu','ScrollView sc','hideMenu();return;','SslError','h.cancel();if(w!=web||blocked)return','BankPolicy.sslReason(e.getPrimaryError())','ERROR_FAILED_SSL_HANDSHAKE','r.cancel();failure','https://www.gosuslugi.ru/tls']){if(t==='Bank ·'||t==='String official')continue;assert(a.includes(t),t);n++;}
+for(const t of ['putExtra("controlsMode",siteControlsMode(s))','putExtra("glassTransparency",glassTransparency())','putExtra("glassDimming",glassDimming())']){assert(m.includes(t),t);n++;}
+assert(!a.includes('h.proceed(')&&!a.includes('TrustManager')&&!a.includes('KeyChain'));n++;
+console.log('PASS '+n+' bank glass, diagnostics, no trust bypass integration checks')

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <!-- User-approved exact banking hosts; current verified official issuing CA. No wildcard or user CA store. -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">web.alfabank.ru</domain>
+        <domain includeSubdomains="false">online.mkb.ru</domain>
+        <domain includeSubdomains="false">i.tochka.com</domain>
+        <domain includeSubdomains="false">online.raiffeisen.ru</domain>
+        <domain includeSubdomains="false">online.sberbank.ru</domain>
+        <domain includeSubdomains="false">online.vtb.ru</domain>
+        <domain includeSubdomains="false">ib.online.gpb.ru</domain>
+        <domain includeSubdomains="false">ib2.psbank.ru</domain>
+        <domain includeSubdomains="false">online.rshb.ru</domain>
+        <domain includeSubdomains="false">halvacard.ru</domain>
+        <domain includeSubdomains="false">pwa.bspb.ru</domain>
+        <domain includeSubdomains="false">online.uralsib.ru</domain>
+        <domain includeSubdomains="false">online.akbars.ru</domain>
+        <domain includeSubdomains="false">online.otpbank.ru</domain>
+        <domain includeSubdomains="false">ib.rencredit.ru</domain>
+        <domain includeSubdomains="false">online.absolutbank.ru</domain>
+        <domain includeSubdomains="false">i.ubrr.ru</domain>
+        <domain includeSubdomains="false">ib.sinara.ru</domain>
+        <domain includeSubdomains="false">online.wb-bank.ru</domain>
+        <domain includeSubdomains="false">personalbank.ru</domain>
+        <domain includeSubdomains="false">www.avangard.ru</domain>
+        <domain includeSubdomains="false">my.domrfbank.ru</domain>
+        <domain includeSubdomains="false">finance.ozon.ru</domain>
+        <domain includeSubdomains="false">private.auth.alfabank.ru</domain>
+        <domain includeSubdomains="false">www.tbank.ru</domain>
+        <domain includeSubdomains="false">tbank.ru</domain>
+        <domain includeSubdomains="false">id.tbank.ru</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/russian_trusted_root_ca" />
+            <certificates src="@raw/russian_trusted_sub_ca_2024" />
+        </trust-anchors>
+    </domain-config>
+    <!-- Independently verified live bank resource hosts; no top-level navigation permission. -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">metrics.alfabank.ru</domain>
+        <domain includeSubdomains="false">cdn.tbank.ru</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/russian_trusted_root_ca" />
+            <certificates src="@raw/russian_trusted_sub_ca_2024" />
+        </trust-anchors>
+    </domain-config>
+    <!-- RZD is an ordinary site: only the previously approved exact root, not the bank issuing CA. -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">ticket.rzd.ru</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/russian_trusted_root_ca" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

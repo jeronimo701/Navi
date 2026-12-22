@@ -1,0 +1,12 @@
+! Минимальный локальный набор доменов аналитики и рекламы. Не полный uBlock.
+||doubleclick.net^
+||googlesyndication.com^
+||google-analytics.com^
+||analytics.google.com^
+||adservice.google.com^
+||app-measurement.com^
+||metrika.yandex.ru^
+||mc.yandex.ru^
+||top-fwz1.mail.ru^
+||scorecardresearch.com^
+||adnxs.com^

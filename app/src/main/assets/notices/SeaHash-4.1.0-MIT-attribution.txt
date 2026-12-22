@@ -1,0 +1,41 @@
+SeaHash 4.1.0 — MIT license and attribution
+
+Copyright (c) 2019-2021 ticki <ticki@users.noreply.github.com>
+Copyright (c) 2019-2021 Tom Almeida <tom@tommoa.me>
+
+Upstream crate: https://crates.io/crates/seahash/4.1.0
+Upstream repo: https://gitlab.redox-os.org/redox-os/seahash
+Upstream VCS commit: 94b632aeac099031c373599313d5b5f0acbbaec0
+Published Cargo metadata: https://docs.rs/crate/seahash/latest/source/Cargo.toml
+Crate inventory: https://docs.rs/crate/seahash/latest/source/
+Crate SHA-256: 1c107b6f4780854c8b126e228ea8869f4d7b71260f962fefb57b996b8959ba6b
+
+Attribution source for copyright years and owners: Debian ftp-master metadata for
+rust-seahash 4.1.0-1, upstream files (not Debian packaging):
+https://metadata.ftp-master.debian.org/changelogs/main/r/rust-seahash/rust-seahash_4.1.0-1_copyright
+
+The version-pinned upstream crate states SPDX MIT and supplies both authors in
+Cargo.toml; it contains no separate LICENSE file. The text below is the
+standard MIT permission and warranty text, included here with the documented
+attribution. This notice is not represented as an original upstream LICENSE
+file retrieved from the GitLab repository.
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

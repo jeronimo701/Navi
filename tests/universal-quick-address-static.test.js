@@ -1,0 +1,6 @@
+const fs=require('fs'),assert=require('assert');const a=fs.readFileSync('app/src/main/java/ru/jeronimo701/webshelf/MainActivity.java','utf8');let n=0;function has(x,t){assert(x.includes(t),t);n++}
+const detail=a.slice(a.indexOf(' void quickDetail('),a.indexOf('\n',a.indexOf(' void quickDetail(')));
+for(const t of ['direct=!external(site)&&!linked','r.optBoolean("currentOnly")?r.optString("route"):r.optString("path")','Сохранённый раздел · оригинальный элемент','Подставить адрес открытой страницы','Policies.navigationBookmark(site.optString("url"),full)','put(r,"privateVisual",true)','put(r,"currentOnly",false)','put(r,"route","")','put(r,"path",path)','if(!save())','a.put(j,previous)','Начальный раздел:','запишите переходы заново'])has(detail,t);
+const review=a.slice(a.indexOf(' void showQuickReview('),a.indexOf('\n',a.indexOf(' void showQuickReview(')));
+for(const t of ['editableAddress=!liveTarget&&opener==null&&learned.length()==0','if(editableAddress){row(card,label("Сохранённый раздел"','selectedAddress=Policies.navigationBookmark(active.optString("url"),full)','"privateVisual",privateAction||directElement','"path",directElement?selectedAddress','if(!save()){a.remove(a.length()-1)'])has(review,t);
+console.log('PASS '+n+' universal field, migration, persistence and creation checks');

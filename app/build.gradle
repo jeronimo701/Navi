@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'ru.jeronimo701.webshelf'
+    compileSdk 35
+    defaultConfig { applicationId 'ru.jeronimo701.navi'; minSdk 26; targetSdk 34; versionCode 62; versionName '0.1.61' }
+    flavorDimensions "tlsTrust"
+    productFlavors {
+        scopedRoot { dimension "tlsTrust" }
+        globalRoot { dimension "tlsTrust" }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    buildTypes { release { minifyEnabled true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' } }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.16.0'; implementation files('libs/core-3.5.3.jar') }

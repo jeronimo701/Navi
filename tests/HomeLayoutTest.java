@@ -1,0 +1,17 @@
+package ru.jeronimo701.webshelf;
+import java.util.*;
+public class HomeLayoutTest {
+ static int n=0;static double min=99;static String worst="";static void check(boolean b,String msg){n++;if(!b)throw new AssertionError(msg);}
+ static void contrast(int a,int b,double required,String label){double r=ThemeColors.contrast(a,b);if(r<min){min=r;worst=label;}check(r>=required,label+"="+r);}
+ public static void main(String[] args){
+  check(HomeLayout.mode(null).equals("grid"),"legacy home defaults grid");check(HomeLayout.mode("bad").equals("grid"),"unknown mode safe");for(String x:new String[]{"grid","shelf","folder","list"})check(HomeLayout.mode(x).equals(x),"mode "+x);
+  check(HomeLayout.density(null).equals("balanced"),"old density");check(HomeLayout.header(null).equals("plain"),"old header");check(HomeLayout.folderContents("list").equals("list"),"independent folder list");check(HomeLayout.folderContents("bad").equals("grid"),"folder default");
+  for(String d:new String[]{"compact","balanced","large"})for(int screen:new int[]{240,280,320,360,393,411,480,600,720,840,1000,1200}){int available=HomeLayout.groupWidth(screen),grid=HomeLayout.gridColumns(available-20,d),folder=HomeLayout.folderColumns(screen,d),width=HomeLayout.folderWidth(screen,d),mini=HomeLayout.miniColumns(width,d);check(grid>=1&&grid<=8,"grid count");check((available-20)/grid>=HomeLayout.cellWidth(d),"grid width "+screen+d);check(width*folder+8*(folder-1)<=available,"folder row no overflow");check((width-16)/mini>=48,"mini touch width "+screen+d);check(HomeLayout.cellHeight(d)>=48&&HomeLayout.folderCellHeight(d)>=48,"vertical touch");check(HomeLayout.icon(d)<HomeLayout.cellHeight(d),"icon fits cell");check(HomeLayout.miniIcon(d)<=((width-16)/mini),"mini icon fits");}
+  check(HomeLayout.gridColumns(316,"balanced")==3,"phone balanced grid 3");check(HomeLayout.folderColumns(360,"balanced")==2,"phone folders 2");check(HomeLayout.folderColumns(720,"balanced")==4,"fold folders 4");check(HomeLayout.folderColumns(280,"large")==1,"narrow large safe");
+  for(int n=0;n<12;n++)check(HomeLayout.folderPreviewCount(n)==Math.min(4,n),"folder four max");
+  for(String d:new String[]{"compact","balanced","large"})for(int screen:new int[]{240,280,320,360,393,411,480,600,720,840,1000,1200}){int w=HomeLayout.folderWidth(screen,d);int icon=HomeLayout.folderPreviewIcon(w,d);check(2*icon+12+18<=w,"2x2 fit "+screen+d);check(icon>=20,"visible icon");}
+  int colorChecks=0;
+  for(String theme:new String[]{"light","dark","lavender","mint","sand","amoled","system-light","system-dark"}){ThemeColors c=ThemeColors.get(theme.startsWith("system")?"system":theme,theme.equals("system-light"));for(String id:new String[]{"market","bank","work","loyalty","social","custom-1","custom-2","other"}){int header=HomeLayout.headerColor(id,c.light),surface=HomeLayout.folderSurface(id,c);contrast(ThemeColors.readableText(header),header,4.5,theme+" header text");contrast(HomeLayout.categoryInk(id,c.light),header,3,theme+" header member icon");contrast(c.ink,surface,4.5,theme+" folder labels");contrast(c.accent,surface,3,theme+" plain folder category icon");contrast(c.ink,c.panel,4.5,theme+" group names");contrast(c.accent,c.panel,3,theme+" plain group icon");contrast(c.accent,c.tint,3,theme+" loyalty icon");colorChecks+=7;}}
+  System.out.printf(Locale.ROOT,"PASS %d home-layout checks; %d theme pairs, minimum %.3f:1 (%s)%n",n,colorChecks,min,worst);
+ }
+}

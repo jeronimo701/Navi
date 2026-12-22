@@ -1,0 +1,5 @@
+AndroidX WebKit 1.16.0, AndroidX Core 1.1.0, AndroidX annotations 1.8.1 and annotation-experimental 1.3.0: Android Open Source Project, Apache License 2.0. Browser support-library boundary interface: Chromium authors (BSD-style license per AndroidX distribution). See https://developer.android.com/jetpack/androidx and https://github.com/androidx/androidx .
+POScenter Files 1.1.1: external reference only; original script is NOT distributed, downloaded or enabled by Navi. Respect its separate personal-use terms. https://github.com/jeronimo701/Poscenter-file-catalog-plus/releases/tag/v1.1.1
+
+Kotlin standard library 2.1.20: JetBrains, Apache 2.0. JSpecify 1.0.0: Apache 2.0.
+Ubuntu Font Family and Ubuntu Mono: Canonical/Dalton Maag, Ubuntu Font Licence 1.0. Original, unmodified fonts from Google Fonts: https://github.com/google/fonts/tree/main/ufl/ubuntu and https://github.com/google/fonts/tree/main/ufl/ubuntumono . Licence included in assets/fonts/UFL.txt; font embedded copyright/name tables retained. The app does not download fonts at runtime or alter website fonts.
