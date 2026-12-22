@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
     namespace 'ru.jeronimo701.webshelf'
     compileSdk 35
-    defaultConfig { applicationId 'ru.jeronimo701.navi'; minSdk 26; targetSdk 34; versionCode 62; versionName '0.1.61' }
+    defaultConfig { applicationId 'ru.jeronimo701.navi'; minSdk 26; targetSdk 34; versionCode 96; versionName '0.9.3' }
     flavorDimensions "tlsTrust"
     productFlavors {
         scopedRoot { dimension "tlsTrust" }

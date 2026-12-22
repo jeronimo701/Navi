@@ -18,7 +18,7 @@ public class VaultArchiveTest{
   reject(()->VaultArchive.read(new ByteArrayInputStream(Arrays.copyOf(enc,enc.length-1)),p));
   reject(()->VaultArchive.read(new ByteArrayInputStream(Arrays.copyOf(enc,enc.length+1)),p));
   reject(()->VaultArchive.write(new ByteArrayOutputStream(),p,Arrays.asList(a,a)));
-  reject(()->VaultArchive.write(new ByteArrayOutputStream(),"short".toCharArray(),Arrays.asList(a)));
+  reject(()->VaultArchive.write(new ByteArrayOutputStream(),"123".toCharArray(),Arrays.asList(a)));
   for(String h:Arrays.asList("https://web.alfabank.ru","https://online.mkb.ru","https://www.tbank.ru","https://www.ozon.ru.evil.com","http://www.ozon.ru","https://www.ozon.ru:443"))reject(()->new VaultArchive.Entry("x",h,true,a.credential));
   reject(()->new VaultArchive.Entry("x","https://www.ozon.ru",true,new VaultCrypto.Credential("+79990000000","1234",true)));
   out.reset();VaultArchive.write(out,p,Arrays.asList(a,b));ok(!Arrays.equals(enc,out.toByteArray()));Arrays.fill(p,'\0');System.out.println("Vault archive checks: "+n+" passed");

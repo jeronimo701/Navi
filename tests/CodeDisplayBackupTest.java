@@ -1,0 +1,4 @@
+package ru.jeronimo701.webshelf;
+public class CodeDisplayBackupTest{
+ public static void main(String[] args)throws Exception{int n=0;for(boolean old:new boolean[]{false,true}){if(CodeDisplayBackupPolicy.resolve(CodeDisplayBackupPolicy.read(false,null),old)!=old)throw new AssertionError();n++;for(boolean value:new boolean[]{false,true}){if(CodeDisplayBackupPolicy.resolve(CodeDisplayBackupPolicy.read(true,value),old)!=value)throw new AssertionError();n++;}}for(Object value:new Object[]{null,"true",1,0,1f,new Object()}){try{CodeDisplayBackupPolicy.read(true,value);throw new AssertionError("accepted invalid value");}catch(java.io.IOException expected){n++;}}System.out.println("PASS "+n+" optional code-display preset booleans, false/true restore, legacy preservation and invalid type rejection cases");}
+}

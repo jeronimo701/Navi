@@ -1,0 +1,2 @@
+package ru.jeronimo701.webshelf;
+public class LoyaltyShelfPolicyTest{public static void main(String[] args){String[][] cases={{"Магнит","М"},{"Пять звёзд","ПЗ"},{"12345","◇"},{"  X5 Клуб ","XК"},{"","◇"},{"1 Shop","S"},{"😊","◇"}};for(String[] c:cases)if(!LoyaltyShelfPolicy.initials(c[0]).equals(c[1]))throw new AssertionError(c[0]);System.out.println("PASS "+cases.length+" shelf initials never include card number");}}

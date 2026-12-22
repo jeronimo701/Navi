@@ -1,0 +1,4 @@
+package ru.jeronimo701.webshelf;
+public class PickerToolbarTest{
+ public static void main(String[] args){int n=0;for(int h:new int[]{160,200,240,320,420,700})for(int panel:new int[]{48,75,120,150}){int top=PickerToolbarPolicy.top(false,h,panel,5),bottom=PickerToolbarPolicy.top(true,h,panel,5);if(top<0||bottom<0||top+panel>h||bottom+panel>h)throw new AssertionError();n++;if(h>panel*2+10){if(PickerToolbarPolicy.covered(10,true,h,panel,5)||PickerToolbarPolicy.covered(h-10,false,h,panel,5))throw new AssertionError();n++;}}if(!PickerToolbarPolicy.collapsedInitially(200,1)||!PickerToolbarPolicy.collapsedInitially(400,1.8f)||PickerToolbarPolicy.collapsedInitially(400,1))throw new AssertionError();System.out.println("PASS "+n+" picker toolbar bounds, opposite edge selection, narrow and large font checks");}
+}

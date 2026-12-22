@@ -134,3 +134,15 @@ for(const search of ['?showItems=true&id=123','?showItems=true&token=x','?showIt
  check(!x.events.some(e=>e.type==='quickResult'&&e.count===1),'no persisted replay of extra query');
 }
 console.log('PASS 10 exact Ozon barcode display route fixtures');
+
+// Valid original remains after 120 seconds, actual invalidation restores style and sends a bounded signal.
+let durable=quick({quickMedia:'IMG',float:true});present(durable);
+for(let i=0;i<240;i++){durable.timers.findLast(v=>v.delay===500).fn();check(durable.selected.style.getPropertyValue('position')==='fixed','original persists '+(i+1)*500+' ms');}
+check(durable.events.findLast(e=>e.type==='quickResult').count===1,'no scheduled dismissal after 120s');
+durable.w.location.pathname='/payment';durable.timers.findLast(v=>v.delay===500).fn();
+check(durable.events.findLast(e=>e.type==='quickResult').invalidated===true,'route invalidation explicitly reported');
+check(durable.selected.style.getPropertyValue('position')==='','invalidated original restored');
+let explicit=quick({quickMedia:'IMG',float:true});present(explicit);explicit.bridge.onmessage({data:JSON.stringify({op:'quickCancel'})});explicit.timers.findLast(v=>v.delay===500).fn();
+check(explicit.selected.style.getPropertyValue('position')==='','Back cancellation prevents pending timer restoration');
+present(explicit);check(explicit.selected.style.getPropertyValue('position')==='fixed','explicit retry shows original');
+console.log('PASS 245 prolonged QR display, invalidation, cancellation and retry checks');

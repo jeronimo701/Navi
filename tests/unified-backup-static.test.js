@@ -3,7 +3,8 @@ const base='app/src/main/java/ru/jeronimo701/webshelf/';
 const a=fs.readFileSync(base+'UnifiedBackupActivity.java','utf8'), c=fs.readFileSync(base+'UnifiedConfig.java','utf8'), m=fs.readFileSync(base+'MainActivity.java','utf8'), man=fs.readFileSync('app/src/main/AndroidManifest.xml','utf8');
 let n=0;function has(s,x){assert(s.includes(x),x);n++}
 has(m,'UNIFIED_BACKUP=15');has(m,'startActivityForResult(palette(new Intent(this,UnifiedBackupActivity.class)),UNIFIED_BACKUP)');
-has(m,'if(request==UNIFIED_BACKUP){if(result==RESULT_OK){read();');
+has(m,'if(request==UNIFIED_BACKUP){boolean startup=welcomePending();if(result==RESULT_OK){Map<String,String> previous=siteOrigins();read();pruneChangedSiteData(previous);');
+has(m,'if(startup)completeWelcome();else backupSettings();}else if(startup)welcome();else backupSettings();return;');
 has(man,'android:name="ru.jeronimo701.webshelf.UnifiedBackupActivity" android:exported="false"');
 has(a,'choice("Вход · "+s.optString("title")+" · "+VaultPolicy.origin(s.optString("url")),false)');
 has(a,'VaultUnlock.prompt(this');has(a,'VaultUnlock.legacy(this');has(a,'auth(1)');has(a,'auth(2)');

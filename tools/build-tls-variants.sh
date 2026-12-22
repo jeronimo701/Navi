@@ -3,7 +3,7 @@ set -euo pipefail
 PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
 TOOL="$(cd "${1:?Absolute location of NaviBuildToolchain}" && pwd)"
 cd "$PROJECT"
-VERSION="${2:-0.1.61}"; CODE="${3:-62}"; APPID=ru.jeronimo701.navi; OUT="$PROJECT/.recovery-build"; B="$TOOL/sdk"; P="$B/android.jar"
+VERSION="${2:-0.9.3}"; CODE="${3:-96}"; APPID=ru.jeronimo701.navi; OUT="$PROJECT/.recovery-build"; B="$TOOL/sdk"; P="$B/android.jar"
 # Compile one common DEX. Build scoped first, then link globalRoot overlay using same DEX/native.
 # No signing key is needed or included.
 bash "$TOOL/build-unsigned.sh" "$PROJECT" "$VERSION" "$CODE" "$APPID"

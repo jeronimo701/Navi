@@ -1,0 +1,4 @@
+package ru.jeronimo701.webshelf;
+public class PopoverPolicyTest{
+ public static void main(String[] args){int n=0;for(int width:new int[]{280,320,360,480,720})for(int height:new int[]{220,320,480,850})for(int x:new int[]{0,width/2,width-60})for(int y:new int[]{0,height/2,height-48})for(float scale:new float[]{1,1.3f,1.8f})for(int h:new int[]{48,180,520}){PopoverPolicy.Box b=PopoverPolicy.layout(width,height,x,y,100,48,h,scale);if(b.x<0||b.y<0||b.w<1||b.h<1||b.x+b.w>width||b.y+b.h>height)throw new AssertionError(width+" "+height);n++;}if(PopoverPolicy.motion(true,true,false)||PopoverPolicy.motion(false,false,false)||PopoverPolicy.motion(false,true,true)||!PopoverPolicy.motion(false,true,false))throw new AssertionError();System.out.println("PASS "+n+" anchored popover safe geometry, narrow sheet and accessibility motion cases");}
+}

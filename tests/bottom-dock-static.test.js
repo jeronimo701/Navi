@@ -1,0 +1,4 @@
+const fs=require('fs'),assert=require('assert'),a=fs.readFileSync('app/src/main/java/ru/jeronimo701/webshelf/MainActivity.java','utf8');
+for(const v of ['column.addView(bottomDock,new LinearLayout.LayoutParams(-1,dp(30)))','column.addView(overlay,new LinearLayout.LayoutParams(-1,dp(96)))','bottomDock.setVisibility(View.GONE)','DockOpeningPolicy.height(avail','overlay.getParent()==column','lp.height=ViewGroup.LayoutParams.MATCH_PARENT','parent.removeView(overlay)','bottomDock.setVisibility(View.VISIBLE)','if(bubbleMode){showFloatingControls();return;}'])assert(a.includes(v),v);
+const open=a.slice(a.indexOf(' void showControls()'),a.indexOf('\n',a.indexOf(' void showControls()')));
+assert(!open.includes('new WebView')&&!open.includes('loadUrl('));console.log('PASS 11 dock sibling/no reload, bubble alternative and dismiss checks');

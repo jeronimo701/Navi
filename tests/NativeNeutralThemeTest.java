@@ -1,0 +1,9 @@
+package ru.jeronimo701.webshelf;
+public class NativeNeutralThemeTest{
+ static int n;static void c(boolean ok){if(!ok)throw new AssertionError("case "+n);n++;}
+ static boolean gray(int x){int r=x>>16&255,g=x>>8&255,b=x&255;return r==g&&g==b;}
+ public static void main(String[] args){
+ for(String m:new String[]{"dark","amoled","system"}){ThemeColors p=ThemeColors.get(m,false);for(int color:new int[]{p.bg,p.panel,p.tint,p.accent,p.ink,p.muted,ThemeColors.appBorder(p.accent,false,30),ThemeColors.glass(false),ThemeColors.glassEdge(false),ThemeColors.floatingGlyphBacking(false)})c(gray(color));for(int t=0;t<=30;t+=5){int surface=ThemeColors.appSurface(p.panel,p.ink,p.muted,p.accent,t);c(gray(surface));for(int back:new int[]{0xff000000,0xffffffff,0xff3f70df}){c(ThemeColors.contrast(p.ink,ThemeColors.over(surface,back))>=4.5);c(ThemeColors.contrast(p.accent,ThemeColors.over(surface,back))>=4.5);}}}
+ ThemeColors amber=ThemeColors.get("amber",false),lavender=ThemeColors.get("lavender",true),light=ThemeColors.get("light",true);c(!amber.light);c((amber.accent>>16&255)>(amber.accent&255)+90);c(ThemeColors.contrast(amber.ink,amber.panel)>=4.5);c(ThemeColors.contrast(amber.accent,amber.panel)>=4.5);c(!gray(lavender.accent));c((light.accent>>16&255)<(light.accent>>8&255));for(int w:new int[]{280,320,360,420,800})for(int h:new int[]{240,300,380,480,800})for(float font:new float[]{1,1.3f,1.8f,2.5f})if(HomeLivePolicy.supportsPanel(w,h,font)){c(w>=280);c(HomeLivePolicy.panelHeight(h,1)>=Math.round(40*Math.max(1,Math.min(font,2.5f))+60)+144);}c(!HomeLivePolicy.supportsPanel(260,640,1));c(!HomeLivePolicy.supportsPanel(320,240,1.5f));c(HomeLivePolicy.supportsPanel(320,640,1.5f));System.out.println("PASS "+n+" neutral palette, explicit amber/lavender, actual glass contrast and narrow preview sizing checks");
+ }
+}

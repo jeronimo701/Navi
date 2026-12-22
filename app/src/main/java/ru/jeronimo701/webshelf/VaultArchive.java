@@ -14,7 +14,7 @@ final class VaultArchive {
   ByteArrayOutputStream b=new ByteArrayOutputStream();DataOutputStream d=new DataOutputStream(b);
   d.write(MAGIC);d.writeInt(LoyaltyBackup.ITERATIONS);d.write(salt);d.write(nonce);d.writeInt(count);d.flush();return b.toByteArray();
  }
- private static void checkPassword(char[] p){if(p==null||p.length<12||p.length>256)throw new IllegalArgumentException("archive passphrase");}
+ private static void checkPassword(char[] p){if(!ArchivePassword.valid(p))throw new IllegalArgumentException("archive passphrase");}
  private static final class PlainBuffer extends ByteArrayOutputStream {void wipe(){Arrays.fill(buf,(byte)0);reset();}}
  static void write(OutputStream raw,char[] password,List<Entry> entries)throws Exception{
   checkPassword(password);if(entries==null||entries.isEmpty()||entries.size()>MAX)throw new IOException("count");

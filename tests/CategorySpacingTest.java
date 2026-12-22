@@ -1,0 +1,4 @@
+package ru.jeronimo701.webshelf;
+public class CategorySpacingTest{
+ public static void main(String[] args){int n=0;for(String den:new String[]{"compact","balanced","large"})for(String layout:new String[]{"grid","shelf","list","folder"})for(float font:new float[]{1f,1.3f,1.8f,2.5f}){int area=HomeLayout.quickIconArea(HomeLayout.icon(den));if(CategorySpacingPolicy.headerToIcon(4)!=9||CategorySpacingPolicy.labelToNextHeader(4)!=16||CategorySpacingPolicy.minimumCell(area)<area+22)throw new AssertionError();int min=LoyaltyShelfPolicy.height(den,font);if(min<area+22)throw new AssertionError();n++;}if(CategorySpacingPolicy.GLOW_DP<8||CategorySpacingPolicy.GLOW_DP>12)throw new AssertionError();System.out.println("PASS "+n+" shelf/grid/list/folder density and font spacing cases; 9dp header→icons and 16dp label→next header");}
+}

@@ -1,0 +1,11 @@
+const fs=require('fs'),assert=require('assert');
+const a=fs.readFileSync('app/src/main/java/ru/jeronimo701/webshelf/MainActivity.java','utf8');
+const glyph=fs.readFileSync('app/src/main/java/ru/jeronimo701/webshelf/FloatingGlyph.java','utf8');
+const row=a.split('LinearLayout drawerPrimaryRow(')[1].split('View drawerLoyalty()')[0];
+for(const mark of ['dp(54)','dp(48)','dp(34),dp(34)','dp(12)','label(text,16,INK)','Gravity.START|Gravity.CENTER_VERTICAL','surface(PANEL,16)','primary.setFocusable(true)','open.run()'])assert(row.includes(mark),mark);
+assert(a.includes('drawerPrimaryRow(new FloatingGlyph(this,"card",light,.82f),"Карты лояльности","Открыть карты лояльности",this::openLoyalty)'));
+assert(a.includes('drawerPrimaryRow(siteIcon(s,34),'));
+assert(a.includes('row(l,drawerLoyalty());TextView downloads='));
+assert(glyph.includes('case "card":c.drawRoundRect'));
+assert(!a.includes('btn("▤  Карты лояльности"'));
+console.log('PASS shared drawer geometry, vector card, theme and always-available collection');
